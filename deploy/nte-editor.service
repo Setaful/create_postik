@@ -1,0 +1,16 @@
+[Unit]
+Description=NTE Tomato AI Editor Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+WorkingDirectory=/opt/nte-tomato-ai-editor
+EnvironmentFile=/opt/nte-tomato-ai-editor/.env
+ExecStart=/opt/nte-tomato-ai-editor/.venv/bin/python -m app.bot
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
